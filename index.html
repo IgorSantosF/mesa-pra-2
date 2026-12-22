@@ -5,199 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#263B32">
 <title>Mesa pra 2</title>
-
 <style>
 :root {
-  --green:#263B32;
-  --champagne:#E9E0D2;
-  --gold:#B08D57;
-  --cream:#FAF8F3;
-  --graphite:#292925;
-  --terracotta:#A66F5B;
+  --green:#263B32; --champagne:#E9E0D2; --gold:#B08D57;
+  --cream:#FAF8F3; --graphite:#292925; --terracotta:#A66F5B;
 }
 * { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--cream);
-  color:var(--graphite);
-  font-family:Georgia,'Times New Roman',serif;
-}
+body { margin:0; background:var(--cream); color:var(--graphite); font-family:Georgia,'Times New Roman',serif; }
 button,input,select,textarea { font:inherit; }
-header {
-  background:var(--green);
-  color:var(--cream);
-  padding:32px 20px 26px;
-  text-align:center;
-}
-.brand { font-size:32px;letter-spacing:1px;margin:0; }
-.subtitle {
-  color:var(--champagne);
-  font-size:12px;
-  letter-spacing:3px;
-  margin-top:10px;
-}
-nav {
-  display:flex;
-  justify-content:center;
-  gap:22px;
-  padding:16px 10px;
-  border-bottom:1px solid var(--champagne);
-  flex-wrap:wrap;
-}
-nav button {
-  border:0;
-  background:none;
-  color:var(--green);
-  font-size:14px;
-  cursor:pointer;
-  padding:5px;
-}
-nav button.active {
-  color:var(--gold);
-  border-bottom:2px solid var(--gold);
-}
-main { max-width:850px;margin:auto;padding:25px 18px 60px; }
-h2 { color:var(--green);font-weight:normal;font-size:25px; }
-.intro { color:#777;font-size:14px;line-height:1.6; }
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin:24px 0;
-}
-.stat {
-  background:white;
-  border:1px solid var(--champagne);
-  border-radius:8px;
-  padding:17px 8px;
-  text-align:center;
-}
-.stat strong {
-  display:block;
-  font-size:25px;
-  color:var(--green);
-}
-.stat span { font-size:11px;color:#777; }
-.primary {
-  background:var(--green);
-  color:white;
-  border:0;
-  padding:14px 20px;
-  border-radius:5px;
-  cursor:pointer;
-}
-.secondary {
-  background:var(--champagne);
-  color:var(--green);
-  border:0;
-  padding:11px 16px;
-  border-radius:5px;
-  cursor:pointer;
-}
-.danger { color:var(--terracotta);background:none;border:0;cursor:pointer; }
-form,.panel {
-  background:white;
-  border:1px solid var(--champagne);
-  border-radius:10px;
-  padding:20px;
-  margin-top:20px;
-}
+header { background:var(--green); color:var(--cream); padding:32px 20px 26px; text-align:center; }
+.brand { font-size:32px; letter-spacing:1px; margin:0; }
+.subtitle { color:var(--champagne); font-size:12px; letter-spacing:3px; margin-top:10px; }
+nav { display:flex; justify-content:center; gap:22px; padding:16px 10px; border-bottom:1px solid var(--champagne); flex-wrap:wrap; }
+nav button { border:0; background:none; color:var(--green); font-size:14px; cursor:pointer; padding:5px; }
+nav button.active { color:var(--gold); border-bottom:2px solid var(--gold); }
+main { max-width:850px; margin:auto; padding:25px 18px 60px; }
+h2 { color:var(--green); font-weight:normal; font-size:25px; }
+.intro { color:#777; font-size:14px; line-height:1.6; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:24px 0; }
+.stat { background:white; border:1px solid var(--champagne); border-radius:8px; padding:17px 8px; text-align:center; }
+.stat strong { display:block; font-size:25px; color:var(--green); }
+.stat span { font-size:11px; color:#777; }
+.primary { background:var(--green); color:white; border:0; padding:14px 20px; border-radius:5px; cursor:pointer; }
+.secondary { background:var(--champagne); color:var(--green); border:0; padding:11px 16px; border-radius:5px; cursor:pointer; }
+.danger { color:var(--terracotta); background:none; border:0; cursor:pointer; }
+form,.panel { background:white; border:1px solid var(--champagne); border-radius:10px; padding:20px; margin-top:20px; }
 .field { margin-bottom:16px; }
-label {
-  display:block;
-  font-size:13px;
-  color:var(--green);
-  margin-bottom:7px;
-}
-input,select,textarea {
-  width:100%;
-  padding:12px;
-  border:1px solid #ddd7cc;
-  border-radius:5px;
-  background:#fff;
-  color:var(--graphite);
-  outline:none;
-}
+label { display:block; font-size:13px; color:var(--green); margin-bottom:7px; }
+input,select,textarea { width:100%; padding:12px; border:1px solid #ddd7cc; border-radius:5px; background:#fff; color:var(--graphite); outline:none; }
 input:focus,select:focus,textarea:focus { border-color:var(--gold); }
-textarea { resize:vertical;min-height:90px; }
-.grid { display:grid;grid-template-columns:1fr 1fr;gap:14px; }
-.rating-row { display:flex;align-items:center;gap:15px; }
+textarea { resize:vertical; min-height:90px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.rating-row { display:flex; align-items:center; gap:15px; }
 .rating-row input { flex:1; }
-.rating-number { color:var(--gold);font-size:24px;min-width:35px; }
-.preview {
-  width:100%;
-  max-height:190px;
-  object-fit:cover;
-  border-radius:6px;
-  margin-top:10px;
-}
-.actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:20px; }
+.rating-number { color:var(--gold); font-size:24px; min-width:35px; }
+.preview { width:100%; max-height:190px; object-fit:cover; border-radius:6px; margin-top:10px; }
+.actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
 .hidden { display:none!important; }
 .search { margin:20px 0 12px; }
-.filters { display:flex;gap:10px;margin-bottom:20px; }
+.filters { display:flex; gap:10px; margin-bottom:20px; }
 .filters select { flex:1; }
-.restaurant {
-  background:white;
-  border:1px solid var(--champagne);
-  border-radius:9px;
-  overflow:hidden;
-  margin-bottom:16px;
-}
-.restaurant img {
-  width:100%;
-  height:190px;
-  object-fit:cover;
-  display:block;
-}
+.restaurant { background:white; border:1px solid var(--champagne); border-radius:9px; overflow:hidden; margin-bottom:16px; }
+.restaurant img { width:100%; height:190px; object-fit:cover; display:block; }
 .restaurant-content { padding:17px; }
-.restaurant h3 {
-  margin:0 0 7px;
-  color:var(--green);
-  font-size:21px;
-  font-weight:normal;
-}
-.meta { color:#8a806f;font-size:12px;margin-bottom:12px; }
-.note { font-size:14px;line-height:1.6;white-space:pre-wrap; }
-.card-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:15px;
-  gap:10px;
-}
-.score { color:var(--gold);font-size:23px; }
-.card-actions { display:flex;gap:12px;flex-wrap:wrap; }
-.card-actions button {
-  border:0;
-  background:none;
-  color:var(--green);
-  cursor:pointer;
-  font-size:13px;
-}
-.social { color:var(--terracotta);font-size:13px;text-decoration:none; }
-.empty { text-align:center;padding:45px 15px;color:#888;line-height:1.7; }
-footer {
-  text-align:center;
-  padding:25px;
-  color:#958b7c;
-  font-size:11px;
-  letter-spacing:1px;
-}
-.status { font-size:13px;line-height:1.5;color:#777;margin:12px 0; }
-.error { color:#a33; }
-.success { color:#286344; }
-.account { font-size:12px;color:var(--champagne);margin-top:12px; }
-
+.restaurant h3 { margin:0 0 7px; color:var(--green); font-size:21px; font-weight:normal; }
+.meta { color:#8a806f; font-size:12px; margin-bottom:12px; }
+.note { font-size:14px; line-height:1.6; white-space:pre-wrap; }
+.card-bottom { display:flex; justify-content:space-between; align-items:center; margin-top:15px; gap:10px; }
+.score { color:var(--gold); font-size:23px; }
+.card-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.card-actions button { border:0; background:none; color:var(--green); cursor:pointer; font-size:13px; }
+.social { color:var(--terracotta); font-size:13px; text-decoration:none; }
+.empty { text-align:center; padding:45px 15px; color:#888; line-height:1.7; }
+footer { text-align:center; padding:25px; color:#958b7c; font-size:11px; letter-spacing:1px; }
+.status { font-size:13px; line-height:1.5; color:#777; margin:12px 0; }
+.error { color:#a33; } .success { color:#286344; }
+.account { font-size:12px; color:var(--champagne); margin-top:12px; }
 @media(max-width:520px) {
-  .grid { grid-template-columns:1fr; }
-  .brand { font-size:29px; }
-  main { padding:20px 14px 50px; }
-  nav { gap:13px; }
-  .card-bottom { align-items:flex-start;flex-direction:column; }
+  .grid { grid-template-columns:1fr; } .brand { font-size:29px; }
+  main { padding:20px 14px 50px; } nav { gap:13px; }
+  .card-bottom { align-items:flex-start; flex-direction:column; }
 }
 </style>
 </head>
-
 <body>
 <header>
   <h1 class="brand">Mesa pra 2</h1>
@@ -210,14 +80,8 @@ footer {
     <h2 style="margin-top:0">Nosso espaço a dois</h2>
     <p class="intro">Entre com seu e-mail e senha para acessar o diário compartilhado.</p>
     <form id="loginForm">
-      <div class="field">
-        <label for="loginEmail">E-mail</label>
-        <input id="loginEmail" type="email" required autocomplete="username" placeholder="Seu e-mail">
-      </div>
-      <div class="field">
-        <label for="loginPassword">Senha</label>
-        <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Sua senha">
-      </div>
+      <div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" required autocomplete="username" placeholder="Seu e-mail"></div>
+      <div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Sua senha"></div>
       <button class="primary" id="loginButton" type="submit">Entrar no nosso diário</button>
       <p id="authMessage" class="status"></p>
     </form>
@@ -231,7 +95,6 @@ footer {
   <button onclick="showPage('favorites',this)">Favoritos ♥️</button>
   <button onclick="showPage('register',this)">+ Novo restaurante</button>
 </nav>
-
 <main>
 <section id="home">
   <h2>Nosso diário gastronômico</h2>
@@ -242,436 +105,214 @@ footer {
     <div class="stat"><strong id="cities">0</strong><span>Cidades</span></div>
   </div>
   <button class="primary" onclick="showPage('register')">+ Registrar experiência</button>
-  <h2 style="margin-top:35px">Últimas experiências</h2>
-  <div id="recent"></div>
+  <h2 style="margin-top:35px">Últimas experiências</h2><div id="recent"></div>
 </section>
-
 <section id="history" class="hidden">
-  <h2>Nosso diário</h2>
-  <p class="intro">Todas as nossas experiências gastronômicas.</p>
+  <h2>Nosso diário</h2><p class="intro">Todas as nossas experiências gastronômicas.</p>
   <input class="search" id="search" placeholder="Buscar restaurante ou cidade..." oninput="render()">
   <div class="filters">
     <select id="categoryFilter" onchange="render()">
-      <option value="">Todas as categorias</option>
-      <option>Italiana</option><option>Japonesa</option><option>Brasileira</option>
-      <option>Hamburgueria</option><option>Pizzaria</option><option>Churrascaria</option>
-      <option>Frutos do mar</option><option>Cafeteria</option><option>Doceria</option><option>Outros</option>
+      <option value="">Todas as categorias</option><option>Italiana</option><option>Japonesa</option><option>Brasileira</option><option>Hamburgueria</option><option>Pizzaria</option><option>Churrascaria</option><option>Frutos do mar</option><option>Cafeteria</option><option>Doceria</option><option>Outros</option>
     </select>
-    <select id="sort" onchange="render()">
-      <option value="new">Mais recentes</option>
-      <option value="best">Melhores notas</option>
-      <option value="old">Mais antigos</option>
-    </select>
+    <select id="sort" onchange="render()"><option value="new">Mais recentes</option><option value="best">Melhores notas</option><option value="old">Mais antigos</option></select>
   </div>
   <div id="historyList"></div>
 </section>
-
-<section id="favorites" class="hidden">
-  <h2>Nossos favoritos ♥️</h2>
-  <p class="intro">Aqueles lugares que merecem uma nova visita.</p>
-  <div id="favoriteList"></div>
-</section>
-
+<section id="favorites" class="hidden"><h2>Nossos favoritos ♥️</h2><p class="intro">Aqueles lugares que merecem uma nova visita.</p><div id="favoriteList"></div></section>
 <section id="register" class="hidden">
-  <h2 id="formTitle">Nova experiência</h2>
-  <p class="intro">Vamos guardar mais uma lembrança?</p>
+  <h2 id="formTitle">Nova experiência</h2><p class="intro">Vamos guardar mais uma lembrança?</p>
   <form id="restaurantForm">
     <input type="hidden" id="editId">
-    <div class="field">
-      <label for="name">Nome do estabelecimento *</label>
-      <input id="name" required maxlength="100" placeholder="Ex.: Restaurante...">
-    </div>
+    <div class="field"><label for="name">Nome do estabelecimento *</label><input id="name" required maxlength="100" placeholder="Ex.: Restaurante..."></div>
     <div class="grid">
-      <div class="field">
-        <label for="city">Cidade *</label>
-        <input id="city" required placeholder="Ex.: Campina Grande">
-      </div>
-      <div class="field">
-        <label for="category">Categoria gastronômica *</label>
-        <select id="category" required>
-          <option value="">Selecione</option>
-          <option>Italiana</option><option>Japonesa</option><option>Brasileira</option>
-          <option>Hamburgueria</option><option>Pizzaria</option><option>Churrascaria</option>
-          <option>Frutos do mar</option><option>Cafeteria</option><option>Doceria</option>
-          <option>Mexicana</option><option>Outros</option>
-        </select>
-      </div>
+      <div class="field"><label for="city">Cidade *</label><input id="city" required placeholder="Ex.: Campina Grande"></div>
+      <div class="field"><label for="category">Categoria gastronômica *</label><select id="category" required><option value="">Selecione</option><option>Italiana</option><option>Japonesa</option><option>Brasileira</option><option>Hamburgueria</option><option>Pizzaria</option><option>Churrascaria</option><option>Frutos do mar</option><option>Cafeteria</option><option>Doceria</option><option>Mexicana</option><option>Outros</option></select></div>
     </div>
-    <div class="field">
-      <label for="date">Data da visita</label>
-      <input id="date" type="date">
-    </div>
-    <div class="field">
-      <label for="rating">Nossa avaliação (0 a 10)</label>
-      <div class="rating-row">
-        <input id="rating" type="range" min="0" max="10" step="0.5" value="8" oninput="document.getElementById('ratingValue').textContent=this.value">
-        <span class="rating-number" id="ratingValue">8</span>
-      </div>
-    </div>
-    <div class="field">
-      <label for="comment">Comentários e observações</label>
-      <textarea id="comment" placeholder="Como foi a experiência? O que pedimos? O que mais gostamos?"></textarea>
-    </div>
-    <div class="field">
-      <label for="social">Rede Social (opcional)</label>
-      <input id="social" placeholder="Instagram ou outro link">
-    </div>
-    <div class="field">
-      <label for="photo">Foto do estabelecimento (opcional)</label>
-      <input id="photo" type="file" accept="image/*">
-      <img id="preview" class="preview hidden" alt="Prévia da foto">
-      <button type="button" class="danger hidden" id="removePhoto" onclick="clearPhoto()">Remover foto</button>
-      <p class="status">As fotos serão armazenadas no espaço compartilhado do casal.</p>
-    </div>
-    <div class="actions">
-      <button type="submit" class="primary" id="saveButton">Salvar experiência</button>
-      <button type="button" class="secondary" onclick="resetForm()">Cancelar</button>
-    </div>
+    <div class="field"><label for="date">Data da visita</label><input id="date" type="date"></div>
+    <div class="field"><label for="rating">Nossa avaliação (0 a 10)</label><div class="rating-row"><input id="rating" type="range" min="0" max="10" step="0.5" value="8" oninput="document.getElementById('ratingValue').textContent=this.value"><span class="rating-number" id="ratingValue">8</span></div></div>
+    <div class="field"><label for="comment">Comentários e observações</label><textarea id="comment" placeholder="Como foi a experiência? O que pedimos? O que mais gostamos?"></textarea></div>
+    <div class="field"><label for="social">Rede Social (opcional)</label><input id="social" placeholder="Instagram ou outro link"></div>
+    <div class="field"><label for="photo">Foto do estabelecimento (opcional)</label><input id="photo" type="file" accept="image/*"><img id="preview" class="preview hidden" alt="Prévia da foto"><button type="button" class="danger hidden" id="removePhoto" onclick="clearPhoto()">Remover foto</button><p class="status">As fotos serão armazenadas no espaço compartilhado do casal.</p></div>
+    <div class="actions"><button type="submit" class="primary" id="saveButton">Salvar experiência</button><button type="button" class="secondary" onclick="resetForm()">Cancelar</button></div>
   </form>
 </section>
 </main>
-
-<footer>
-  MESA PRA 2 · NOSSO DIÁRIO GASTRONÔMICO
-  <p><button class="danger" onclick="logout()">Sair da conta</button></p>
-</footer>
+<footer>MESA PRA 2 · NOSSO DIÁRIO GASTRONÔMICO<p><button class="danger" onclick="logout()">Sair da conta</button></p></footer>
 </div>
 
-<!-- Biblioteca do Supabase: arquivo UMD para disponibilizar window.supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-
 <script>
 'use strict';
-
-/* CONFIGURAÇÃO DO SUPABASE */
 const SUPABASE_URL = 'https://jraffppwfdhjscoeqklo.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_v3qS_S8LqbRa4rgpJfVxDw_Tbp1Vo_L';
 const BUCKET = 'Restaurant-photos';
-
 const $ = id => document.getElementById(id);
+let db=null, restaurants=[], currentUser=null, coupleId=null;
+let pendingPhotoFile=null, removeExistingPhoto=false, busy=false;
 
-let db = null;
-let restaurants = [];
-let currentUser = null;
-let coupleId = null;
-let currentPhotoPath = '';
-let currentPhotoUrl = '';
-let pendingPhotoFile = null;
-let removeExistingPhoto = false;
-let busy = false;
-
-function message(text,type='') {
-  $('authMessage').textContent = text;
-  $('authMessage').className = 'status ' + type;
-}
-
+function message(text,type='') { $('authMessage').textContent=text; $('authMessage').className='status '+type; }
 function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[c]);
+  return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
 function safeLink(value) {
-  try {
-    const u = new URL(value);
-    return ['http:','https:'].includes(u.protocol) ? u.href : '';
-  } catch(e) {
-    return '';
-  }
+  try { const u=new URL(value); return ['http:','https:'].includes(u.protocol)?u.href:''; } catch(e) { return ''; }
 }
 
-/* Inicialização segura: o formulário continua protegido mesmo se a biblioteca falhar. */
+/* O listener é registrado antes da inicialização do cliente para impedir o envio padrão do formulário. */
+$('loginForm').addEventListener('submit',async function(e) {
+  e.preventDefault(); e.stopPropagation();
+  if (!db) { message('O serviço de acesso não carregou. Verifique a conexão e atualize a página.','error'); return; }
+  const email=$('loginEmail').value.trim(), password=$('loginPassword').value, button=$('loginButton');
+  button.disabled=true; message('Entrando...');
+  try {
+    const {data,error}=await db.auth.signInWithPassword({email,password});
+    if (error) { message('Não foi possível entrar: '+error.message,'error'); return; }
+    await startApp(data.user);
+  } catch(error) {
+    console.error(error); message('Erro durante o acesso: '+(error.message||'Tente novamente.'),'error');
+  } finally { button.disabled=false; }
+});
+
 try {
-  if (window.supabase && typeof window.supabase.createClient === 'function') {
-    db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  if (window.supabase && typeof window.supabase.createClient==='function') {
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   } else {
     message('Não foi possível carregar o serviço de acesso. Atualize a página e tente novamente.','error');
   }
-} catch(error) {
-  console.error(error);
-  message('Erro ao iniciar o acesso: ' + error.message,'error');
-}
-
-/* LOGIN */
-$('loginForm').addEventListener('submit',async function(e) {
-  e.preventDefault();
-  e.stopPropagation();
-
-  if (!db) {
-    message('O serviço de acesso não carregou. Verifique sua conexão e atualize a página.','error');
-    return;
-  }
-
-  const email = $('loginEmail').value.trim();
-  const password = $('loginPassword').value;
-  const button = $('loginButton');
-
-  button.disabled = true;
-  message('Entrando...');
-
-  try {
-    const {data,error} = await db.auth.signInWithPassword({email,password});
-
-    if (error) {
-      message('Não foi possível entrar: ' + error.message,'error');
-      return;
-    }
-
-    await startApp(data.user);
-  } catch(error) {
-    console.error(error);
-    message('Erro durante o acesso: ' + (error.message || 'Tente novamente.'),'error');
-  } finally {
-    button.disabled = false;
-  }
-});
+} catch(error) { console.error(error); message('Erro ao iniciar o acesso: '+error.message,'error'); }
 
 async function startApp(user) {
-  currentUser = user;
-  message('Carregando nosso diário...');
-  $('authPanel').classList.add('hidden');
-  $('appShell').classList.remove('hidden');
-  $('accountInfo').classList.remove('hidden');
-  $('accountInfo').textContent = user.email || '';
-
+  currentUser=user; message('Carregando nosso diário...');
+  $('authPanel').classList.add('hidden'); $('appShell').classList.remove('hidden');
+  $('accountInfo').classList.remove('hidden'); $('accountInfo').textContent=user.email||'';
   try {
-    const {data:membership,error:membershipError} = await db
-      .from('couple_members')
-      .select('couple_id')
-      .eq('user_id',user.id)
-      .single();
-
-    if (membershipError || !membership) {
-      $('appShell').classList.add('hidden');
-      $('authPanel').classList.remove('hidden');
-      $('accountInfo').classList.add('hidden');
-      message('Não encontramos o vínculo deste usuário ao casal. Confira a associação no Supabase.','error');
-      return;
+    const {data:membership,error:membershipError}=await db.from('couple_members').select('couple_id').eq('user_id',user.id).single();
+    if (membershipError||!membership) {
+      $('appShell').classList.add('hidden'); $('authPanel').classList.remove('hidden'); $('accountInfo').classList.add('hidden');
+      message('Não encontramos o vínculo deste usuário ao casal. Confira a associação no Supabase.','error'); return;
     }
-
-    coupleId = membership.couple_id;
-    await loadRestaurants();
+    coupleId=membership.couple_id; await loadRestaurants();
   } catch(error) {
-    console.error(error);
-    $('appShell').classList.add('hidden');
-    $('authPanel').classList.remove('hidden');
-    $('accountInfo').classList.add('hidden');
-    message('Não foi possível carregar o diário: ' + error.message,'error');
+    console.error(error); $('appShell').classList.add('hidden'); $('authPanel').classList.remove('hidden'); $('accountInfo').classList.add('hidden');
+    message('Não foi possível carregar o diário: '+error.message,'error');
   }
 }
 
 async function loadRestaurants() {
-  const {data,error} = await db
-    .from('restaurants')
-    .select('*')
-    .eq('couple_id',coupleId)
-    .order('created_at',{ascending:false});
-
-  if (error) {
-    alert('Erro ao carregar os restaurantes: ' + error.message);
-    return;
-  }
-
-  restaurants = await Promise.all((data || []).map(async row=>{
-    let photoUrl = '';
-
+  const {data,error}=await db.from('restaurants').select('*').eq('couple_id',coupleId).order('created_at',{ascending:false});
+  if (error) { alert('Erro ao carregar os restaurantes: '+error.message); return; }
+  restaurants=await Promise.all((data||[]).map(async row=>{
+    let photoUrl='';
     if (row.photo_path) {
-      const {data:photoData} = await db.storage
-        .from(BUCKET)
-        .createSignedUrl(row.photo_path,3600);
-      photoUrl = photoData?.signedUrl || '';
+      const {data:photoData}=await db.storage.from(BUCKET).createSignedUrl(row.photo_path,3600);
+      photoUrl=photoData?.signedUrl||'';
     }
-
-    return {
-      id:row.id,
-      name:row.name,
-      city:row.city,
-      category:row.category,
-      date:row.visit_date || '',
-      rating:Number(row.rating ?? 0),
-      comment:row.comment || '',
-      social:row.social || '',
-      favorite:!!row.favorite,
-      photo_path:row.photo_path || '',
-      photo:photoUrl,
-      createdAt:row.created_at || ''
-    };
+    return {id:row.id,name:row.name,city:row.city,category:row.category,date:row.visit_date||'',rating:Number(row.rating??0),comment:row.comment||'',social:row.social||'',favorite:!!row.favorite,photo_path:row.photo_path||'',photo:photoUrl,createdAt:row.created_at||''};
   }));
-
   render();
 }
-
 async function uploadPhoto(file,restaurantId) {
-  const extension = (file.name.split('.').pop() || 'jpg')
-    .toLowerCase().replace(/[^a-z0-9]/g,'');
-  const path = `${coupleId}/${restaurantId}/${crypto.randomUUID()}.${extension}`;
-
-  const {error} = await db.storage.from(BUCKET).upload(path,file,{
-    cacheControl:'3600',
-    upsert:false,
-    contentType:file.type
-  });
-
-  if (error) throw error;
-  return path;
+  const extension=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const path=`${coupleId}/${restaurantId}/${crypto.randomUUID()}.${extension}`;
+  const {error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+  if (error) throw error; return path;
 }
-
 async function deleteStoredPhoto(path) {
   if (!path) return;
-  const {error} = await db.storage.from(BUCKET).remove([path]);
+  const {error}=await db.storage.from(BUCKET).remove([path]);
   if (error) console.warn('Não foi possível remover a foto antiga:',error.message);
 }
-
-/* NAVEGAÇÃO */
 function showPage(page,button) {
-  ['home','history','favorites','register'].forEach(id=>{
-    $(id).classList.toggle('hidden',id!==page);
-  });
-
+  ['home','history','favorites','register'].forEach(id=>$(id).classList.toggle('hidden',id!==page));
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-
-  if (button) {
-    button.classList.add('active');
-  } else {
-    const buttons = [...document.querySelectorAll('nav button')];
-    const index = ['home','history','favorites','register'].indexOf(page);
-    if (buttons[index]) buttons[index].classList.add('active');
-  }
-
-  if (page==='register' && !$('editId').value) resetForm();
+  if (button) button.classList.add('active');
+  else { const buttons=[...document.querySelectorAll('nav button')],index=['home','history','favorites','register'].indexOf(page); if(buttons[index])buttons[index].classList.add('active'); }
+  if (page==='register'&&!$('editId').value) resetForm();
   render();
 }
-
 function updateStats() {
-  $('total').textContent = restaurants.length;
-
-  const avg = restaurants.length
-    ? restaurants.reduce((s,r)=>s+Number(r.rating),0)/restaurants.length
-    : null;
-
-  $('average').textContent = avg===null ? '—' : avg.toFixed(1);
-  $('cities').textContent = new Set(
-    restaurants.map(r=>r.city.trim().toLowerCase())
-  ).size;
+  $('total').textContent=restaurants.length;
+  const avg=restaurants.length?restaurants.reduce((s,r)=>s+Number(r.rating),0)/restaurants.length:null;
+  $('average').textContent=avg===null?'—':avg.toFixed(1);
+  $('cities').textContent=new Set(restaurants.map(r=>r.city.trim().toLowerCase())).size;
 }
-
-/* CARTÕES DOS RESTAURANTES */
 function card(r) {
-  const social = safeLink(r.social);
-  const photo = r.photo
-    ? `<img src="${escapeHTML(r.photo)}" alt="Foto de ${escapeHTML(r.name)}">`
-    : '';
-  const comment = r.comment
-    ? `<div class="note">${escapeHTML(r.comment)}</div>`
-    : '';
-  const socialHTML = social
-    ? `<p><a class="social" href="${escapeHTML(social)}" target="_blank" rel="noopener noreferrer">Rede Social ↗️</a></p>`
-    : '';
-
-  return `
-  <article class="restaurant">
-    ${photo}
-    <div class="restaurant-content">
-      <h3>${escapeHTML(r.name)}</h3>
-      <div class="meta">
-        ${escapeHTML(r.city)} · ${escapeHTML(r.category)}
-        ${r.date ? ' · ' + escapeHTML(r.date.split('-').reverse().join('/')) : ''}
-      </div>
-      ${comment}
-      ${socialHTML}
-      <div class="card-bottom">
-        <span class="score">★ ${Number(r.rating).toFixed(1)}/10</span>
-        <div class="card-actions">
-          <button onclick="toggleFavorite('${r.id}')">${r.favorite?'♥️ Favorito':'♡ Favoritar'}</button>
-          <button onclick="editRestaurant('${r.id}')">Editar</button>
-          <button onclick="deleteRestaurant('${r.id}')">Excluir</button>
-        </div>
-      </div>
-    </div>
-  </article>`;
+  const social=safeLink(r.social), photo=r.photo?`<img src="${escapeHTML(r.photo)}" alt="Foto de ${escapeHTML(r.name)}">`:'';
+  const comment=r.comment?`<div class="note">${escapeHTML(r.comment)}</div>`:'';
+  const socialHTML=social?`<p><a class="social" href="${escapeHTML(social)}" target="_blank" rel="noopener noreferrer">Rede Social ↗️</a></p>`:'';
+  return `<article class="restaurant">${photo}<div class="restaurant-content"><h3>${escapeHTML(r.name)}</h3><div class="meta">${escapeHTML(r.city)} · ${escapeHTML(r.category)}${r.date?' · '+escapeHTML(r.date.split('-').reverse().join('/')):''}</div>${comment}${socialHTML}<div class="card-bottom"><span class="score">★ ${Number(r.rating).toFixed(1)}/10</span><div class="card-actions"><button onclick="toggleFavorite('${r.id}')">${r.favorite?'♥️ Favorito':'♡ Favoritar'}</button><button onclick="editRestaurant('${r.id}')">Editar</button><button onclick="deleteRestaurant('${r.id}')">Excluir</button></div></div></div></article>`;
 }
-
 function render() {
   updateStats();
-
-  const sorted = [...restaurants].sort((a,b)=>
-    (b.createdAt || '').localeCompare(a.createdAt || '')
-  );
-
-  $('recent').innerHTML = sorted.length
-    ? sorted.slice(0,3).map(card).join('')
-    : '<div class="empty">Ainda não temos registros.<br>Que tal cadastrar nossa primeira experiência?</div>';
-
-  const search = ($('search')?.value || '').toLowerCase();
-  const category = $('categoryFilter')?.value || '';
-  const sort = $('sort')?.value || 'new';
-
-  let filtered = sorted.filter(r=>
-    (r.name+' '+r.city).toLowerCase().includes(search) &&
-    (!category || r.category===category)
-  );
-
-  if (sort==='best') filtered.sort((a,b)=>b.rating-a.rating);
-  if (sort==='old') filtered.reverse();
-
-  $('historyList').innerHTML = filtered.length
-    ? filtered.map(card).join('')
-    : '<div class="empty">Nenhum restaurante encontrado.</div>';
-
-  const favorites = sorted.filter(r=>r.favorite);
-
-  $('favoriteList').innerHTML = favorites.length
-    ? favorites.map(card).join('')
-    : '<div class="empty">Seus favoritos aparecerão aqui. ♥️</div>';
+  const sorted=[...restaurants].sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''));
+  $('recent').innerHTML=sorted.length?sorted.slice(0,3).map(card).join(''):'<div class="empty">Ainda não temos registros.<br>Que tal cadastrar nossa primeira experiência?</div>';
+  const search=($('search')?.value||'').toLowerCase(), category=$('categoryFilter')?.value||'', sort=$('sort')?.value||'new';
+  let filtered=sorted.filter(r=>(r.name+' '+r.city).toLowerCase().includes(search)&&(!category||r.category===category));
+  if(sort==='best')filtered.sort((a,b)=>b.rating-a.rating); if(sort==='old')filtered.reverse();
+  $('historyList').innerHTML=filtered.length?filtered.map(card).join(''):'<div class="empty">Nenhum restaurante encontrado.</div>';
+  const favorites=sorted.filter(r=>r.favorite);
+  $('favoriteList').innerHTML=favorites.length?favorites.map(card).join(''):'<div class="empty">Seus favoritos aparecerão aqui. ♥️</div>';
 }
-
-/* FOTOS */
 $('photo').addEventListener('change',e=>{
-  const file = e.target.files[0];
-  if (!file) return;
-
-  if (!file.type.startsWith('image/')) {
-    alert('Selecione uma imagem válida.');
-    e.target.value='';
-    return;
-  }
-
-  if (file.size>5*1024*1024) {
-    alert('Escolha uma foto de até 5 MB.');
-    e.target.value='';
-    return;
-  }
-
-  pendingPhotoFile = file;
-  removeExistingPhoto = false;
-
-  const reader = new FileReader();
-  reader.onload = ()=>{
-    $('preview').src = reader.result;
-    $('preview').classList.remove('hidden');
-    $('removePhoto').classList.remove('hidden');
-  };
-  reader.readAsDataURL(file);
+  const file=e.target.files[0]; if(!file)return;
+  if(!file.type.startsWith('image/')){alert('Selecione uma imagem válida.');e.target.value='';return;}
+  if(file.size>5*1024*1024){alert('Escolha uma foto de até 5 MB.');e.target.value='';return;}
+  pendingPhotoFile=file; removeExistingPhoto=false;
+  const reader=new FileReader(); reader.onload=()=>{$('preview').src=reader.result;$('preview').classList.remove('hidden');$('removePhoto').classList.remove('hidden');}; reader.readAsDataURL(file);
 });
-
 function clearPhoto() {
-  pendingPhotoFile = null;
-  removeExistingPhoto = true;
-  currentPhotoUrl = '';
-  currentPhotoPath = '';
-  $('photo').value='';
-  $('preview').src='';
-  $('preview').classList.add('hidden');
-  $('removePhoto').classList.add('hidden');
+  pendingPhotoFile=null; removeExistingPhoto=true; $('photo').value=''; $('preview').src='';
+  $('preview').classList.add('hidden'); $('removePhoto').classList.add('hidden');
 }
-
 function resetForm() {
-  $('restaurantForm').reset();
-  $('editId').value='';
-  $('rating').value=8;
-  $('ratingValue').textContent='8';
-  $('formTitle').textContent='Nova experiência';
-  currentPhotoPath='';
-  currentPhotoUrl='';
-  pendingPhotoFile=null;
-  removeExistingPh
+  $('restaurantForm').reset(); $('editId').value=''; $('rating').value=8; $('ratingValue').textContent='8';
+  $('formTitle').textContent='Nova experiência'; pendingPhotoFile=null; removeExistingPhoto=false;
+  $('preview').src=''; $('preview').classList.add('hidden'); $('removePhoto').classList.add('hidden'); $('saveButton').disabled=false;
+}
+$('restaurantForm').addEventListener('submit',async e=>{
+  e.preventDefault(); if(busy)return; busy=true; $('saveButton').disabled=true; $('saveButton').textContent='Salvando...';
+  try {
+    const id=$('editId').value||crypto.randomUUID(), old=restaurants.find(r=>r.id===id);
+    let photoPath=old?.photo_path||'';
+    if(pendingPhotoFile){const newPath=await uploadPhoto(pendingPhotoFile,id);if(photoPath)await deleteStoredPhoto(photoPath);photoPath=newPath;}
+    else if(removeExistingPhoto&&photoPath){await deleteStoredPhoto(photoPath);photoPath='';}
+    const record={couple_id:coupleId,name:$('name').value.trim(),city:$('city').value.trim(),category:$('category').value,visit_date:$('date').value||null,rating:Number($('rating').value),comment:$('comment').value.trim(),social:$('social').value.trim(),photo_path:photoPath,favorite:old?old.favorite:false};
+    const result=old?await db.from('restaurants').update(record).eq('id',id).eq('couple_id',coupleId):await db.from('restaurants').insert({...record,id});
+    if(result.error)throw result.error;
+    alert(old?'Experiência atualizada!':'Experiência registrada!'); resetForm(); await loadRestaurants(); showPage('history');
+  } catch(error){alert('Não foi possível salvar: '+(error.message||'Erro desconhecido'));}
+  finally{busy=false;$('saveButton').disabled=false;$('saveButton').textContent='Salvar experiência';}
+});
+function editRestaurant(id) {
+  const r=restaurants.find(item=>item.id===id); if(!r)return;
+  $('editId').value=r.id; $('name').value=r.name; $('city').value=r.city; $('category').value=r.category;
+  $('date').value=r.date; $('rating').value=r.rating; $('ratingValue').textContent=r.rating;
+  $('comment').value=r.comment; $('social').value=r.social; pendingPhotoFile=null; removeExistingPhoto=false; $('photo').value='';
+  if(r.photo){$('preview').src=r.photo;$('preview').classList.remove('hidden');$('removePhoto').classList.remove('hidden');}
+  else{$('preview').src='';$('preview').classList.add('hidden');$('removePhoto').classList.add('hidden');}
+  $('formTitle').textContent='Editar experiência'; showPage('register');
+}
+async function toggleFavorite(id) {
+  const r=restaurants.find(item=>item.id===id); if(!r)return;
+  const {error}=await db.from('restaurants').update({favorite:!r.favorite}).eq('id',id).eq('couple_id',coupleId);
+  if(error){alert('Não foi possível atualizar o favorito: '+error.message);return;} await loadRestaurants();
+}
+async function deleteRestaurant(id) {
+  const r=restaurants.find(item=>item.id===id); if(!r)return;
+  if(!confirm(`Deseja excluir "${r.name}" do nosso diário?`))return;
+  try {
+    const {error}=await db.from('restaurants').delete().eq('id',id).eq('couple_id',coupleId);
+    if(error)throw error; if(r.photo_path)await deleteStoredPhoto(r.photo_path);
+    alert('Experiência excluída.'); await loadRestaurants();
+  } catch(error){alert('Não foi possível excluir: '+error.message);}
+}
+async function logout() {
+  if(!confirm('Deseja sair do nosso diário?'))return;
+  const {error}=await db.auth.signOut(); if(error){alert('Não foi possível sair: '+error.message);return;}
+  restaurants=[];currentUser=null;coupleId=null;
+  $('appShell').classList.add('hidden');$('authPanel').classList.remove('hidden');$('accountInfo').classList.add('hidden');
+  $('loginPassword').value='';message('Você saiu da sua conta. Até a próxima!');
+}
+</script>
+</body>
+</html>
