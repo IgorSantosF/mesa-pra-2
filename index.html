@@ -7,67 +7,193 @@
 <title>Mesa pra 2</title>
 
 <style>
-:root{
-  --green:#263B32;--champagne:#E9E0D2;--gold:#B08D57;
-  --cream:#FAF8F3;--graphite:#292925;--terracotta:#A66F5B;
+:root {
+  --green:#263B32;
+  --champagne:#E9E0D2;
+  --gold:#B08D57;
+  --cream:#FAF8F3;
+  --graphite:#292925;
+  --terracotta:#A66F5B;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--graphite);font-family:Georgia,'Times New Roman',serif}
-button,input,select,textarea{font:inherit}
-header{background:var(--green);color:var(--cream);padding:32px 20px 26px;text-align:center}
-.brand{font-size:32px;letter-spacing:1px;margin:0}
-.subtitle{color:var(--champagne);font-size:12px;letter-spacing:3px;margin-top:10px}
-nav{display:flex;justify-content:center;gap:22px;padding:16px 10px;border-bottom:1px solid var(--champagne);flex-wrap:wrap}
-nav button{border:0;background:none;color:var(--green);font-size:14px;cursor:pointer;padding:5px}
-nav button.active{color:var(--gold);border-bottom:2px solid var(--gold)}
-main{max-width:850px;margin:auto;padding:25px 18px 60px}
-h2{color:var(--green);font-weight:normal;font-size:25px}
-.intro{color:#777;font-size:14px;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
-.stat{background:white;border:1px solid var(--champagne);border-radius:8px;padding:17px 8px;text-align:center}
-.stat strong{display:block;font-size:25px;color:var(--green)}
-.stat span{font-size:11px;color:#777}
-.primary{background:var(--green);color:white;border:0;padding:14px 20px;border-radius:5px;cursor:pointer}
-.secondary{background:var(--champagne);color:var(--green);border:0;padding:11px 16px;border-radius:5px;cursor:pointer}
-.danger{color:var(--terracotta);background:none;border:0;cursor:pointer}
-form,.panel{background:white;border:1px solid var(--champagne);border-radius:10px;padding:20px;margin-top:20px}
-.field{margin-bottom:16px}
-label{display:block;font-size:13px;color:var(--green);margin-bottom:7px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ddd7cc;border-radius:5px;background:#fff;color:var(--graphite);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-textarea{resize:vertical;min-height:90px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.rating-row{display:flex;align-items:center;gap:15px}
-.rating-row input{flex:1}
-.rating-number{color:var(--gold);font-size:24px;min-width:35px}
-.preview{width:100%;max-height:190px;object-fit:cover;border-radius:6px;margin-top:10px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.hidden{display:none!important}
-.search{margin:20px 0 12px}
-.filters{display:flex;gap:10px;margin-bottom:20px}
-.filters select{flex:1}
-.restaurant{background:white;border:1px solid var(--champagne);border-radius:9px;overflow:hidden;margin-bottom:16px}
-.restaurant img{width:100%;height:190px;object-fit:cover;display:block}
-.restaurant-content{padding:17px}
-.restaurant h3{margin:0 0 7px;color:var(--green);font-size:21px;font-weight:normal}
-.meta{color:#8a806f;font-size:12px;margin-bottom:12px}
-.note{font-size:14px;line-height:1.6;white-space:pre-wrap}
-.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:10px}
-.score{color:var(--gold);font-size:23px}
-.card-actions{display:flex;gap:12px;flex-wrap:wrap}
-.card-actions button{border:0;background:none;color:var(--green);cursor:pointer;font-size:13px}
-.social{color:var(--terracotta);font-size:13px;text-decoration:none}
-.empty{text-align:center;padding:45px 15px;color:#888;line-height:1.7}
-footer{text-align:center;padding:25px;color:#958b7c;font-size:11px;letter-spacing:1px}
-.status{font-size:13px;line-height:1.5;color:#777;margin:12px 0}
-.error{color:#a33}
-.success{color:#286344}
-.account{font-size:12px;color:var(--champagne);margin-top:12px}
-@media(max-width:520px){
-  .grid{grid-template-columns:1fr}.brand{font-size:29px}
-  main{padding:20px 14px 50px}
-  nav{gap:13px}
-  .card-bottom{align-items:flex-start;flex-direction:column}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--graphite);
+  font-family:Georgia,'Times New Roman',serif;
+}
+button,input,select,textarea { font:inherit; }
+header {
+  background:var(--green);
+  color:var(--cream);
+  padding:32px 20px 26px;
+  text-align:center;
+}
+.brand { font-size:32px;letter-spacing:1px;margin:0; }
+.subtitle {
+  color:var(--champagne);
+  font-size:12px;
+  letter-spacing:3px;
+  margin-top:10px;
+}
+nav {
+  display:flex;
+  justify-content:center;
+  gap:22px;
+  padding:16px 10px;
+  border-bottom:1px solid var(--champagne);
+  flex-wrap:wrap;
+}
+nav button {
+  border:0;
+  background:none;
+  color:var(--green);
+  font-size:14px;
+  cursor:pointer;
+  padding:5px;
+}
+nav button.active {
+  color:var(--gold);
+  border-bottom:2px solid var(--gold);
+}
+main { max-width:850px;margin:auto;padding:25px 18px 60px; }
+h2 { color:var(--green);font-weight:normal;font-size:25px; }
+.intro { color:#777;font-size:14px;line-height:1.6; }
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:24px 0;
+}
+.stat {
+  background:white;
+  border:1px solid var(--champagne);
+  border-radius:8px;
+  padding:17px 8px;
+  text-align:center;
+}
+.stat strong {
+  display:block;
+  font-size:25px;
+  color:var(--green);
+}
+.stat span { font-size:11px;color:#777; }
+.primary {
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:14px 20px;
+  border-radius:5px;
+  cursor:pointer;
+}
+.secondary {
+  background:var(--champagne);
+  color:var(--green);
+  border:0;
+  padding:11px 16px;
+  border-radius:5px;
+  cursor:pointer;
+}
+.danger { color:var(--terracotta);background:none;border:0;cursor:pointer; }
+form,.panel {
+  background:white;
+  border:1px solid var(--champagne);
+  border-radius:10px;
+  padding:20px;
+  margin-top:20px;
+}
+.field { margin-bottom:16px; }
+label {
+  display:block;
+  font-size:13px;
+  color:var(--green);
+  margin-bottom:7px;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #ddd7cc;
+  border-radius:5px;
+  background:#fff;
+  color:var(--graphite);
+  outline:none;
+}
+input:focus,select:focus,textarea:focus { border-color:var(--gold); }
+textarea { resize:vertical;min-height:90px; }
+.grid { display:grid;grid-template-columns:1fr 1fr;gap:14px; }
+.rating-row { display:flex;align-items:center;gap:15px; }
+.rating-row input { flex:1; }
+.rating-number { color:var(--gold);font-size:24px;min-width:35px; }
+.preview {
+  width:100%;
+  max-height:190px;
+  object-fit:cover;
+  border-radius:6px;
+  margin-top:10px;
+}
+.actions { display:flex;gap:10px;flex-wrap:wrap;margin-top:20px; }
+.hidden { display:none!important; }
+.search { margin:20px 0 12px; }
+.filters { display:flex;gap:10px;margin-bottom:20px; }
+.filters select { flex:1; }
+.restaurant {
+  background:white;
+  border:1px solid var(--champagne);
+  border-radius:9px;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.restaurant img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+}
+.restaurant-content { padding:17px; }
+.restaurant h3 {
+  margin:0 0 7px;
+  color:var(--green);
+  font-size:21px;
+  font-weight:normal;
+}
+.meta { color:#8a806f;font-size:12px;margin-bottom:12px; }
+.note { font-size:14px;line-height:1.6;white-space:pre-wrap; }
+.card-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:15px;
+  gap:10px;
+}
+.score { color:var(--gold);font-size:23px; }
+.card-actions { display:flex;gap:12px;flex-wrap:wrap; }
+.card-actions button {
+  border:0;
+  background:none;
+  color:var(--green);
+  cursor:pointer;
+  font-size:13px;
+}
+.social { color:var(--terracotta);font-size:13px;text-decoration:none; }
+.empty { text-align:center;padding:45px 15px;color:#888;line-height:1.7; }
+footer {
+  text-align:center;
+  padding:25px;
+  color:#958b7c;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.status { font-size:13px;line-height:1.5;color:#777;margin:12px 0; }
+.error { color:#a33; }
+.success { color:#286344; }
+.account { font-size:12px;color:var(--champagne);margin-top:12px; }
+
+@media(max-width:520px) {
+  .grid { grid-template-columns:1fr; }
+  .brand { font-size:29px; }
+  main { padding:20px 14px 50px; }
+  nav { gap:13px; }
+  .card-bottom { align-items:flex-start;flex-direction:column; }
 }
 </style>
 </head>
@@ -211,15 +337,20 @@ footer{text-align:center;padding:25px;color:#958b7c;font-size:11px;letter-spacin
 </footer>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Biblioteca do Supabase: arquivo UMD para disponibilizar window.supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
 <script>
+'use strict';
+
 /* CONFIGURAÇÃO DO SUPABASE */
 const SUPABASE_URL = 'https://jraffppwfdhjscoeqklo.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_v3qS_S8LqbRa4rgpJfVxDw_Tbp1Vo_L';
 const BUCKET = 'Restaurant-photos';
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
 
+let db = null;
 let restaurants = [];
 let currentUser = null;
 let coupleId = null;
@@ -229,46 +360,73 @@ let pendingPhotoFile = null;
 let removeExistingPhoto = false;
 let busy = false;
 
-const $ = id => document.getElementById(id);
-
-function message(text, type=''){
+function message(text,type='') {
   $('authMessage').textContent = text;
   $('authMessage').className = 'status ' + type;
 }
 
-function escapeHTML(value){
+function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g,c=>({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   })[c]);
 }
 
-function safeLink(value){
-  try{
+function safeLink(value) {
+  try {
     const u = new URL(value);
     return ['http:','https:'].includes(u.protocol) ? u.href : '';
-  }catch(e){return '';}
+  } catch(e) {
+    return '';
+  }
 }
 
-async function login(email,password){
-  message('Entrando...');
-  $('loginButton').disabled = true;
+/* Inicialização segura: o formulário continua protegido mesmo se a biblioteca falhar. */
+try {
+  if (window.supabase && typeof window.supabase.createClient === 'function') {
+    db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  } else {
+    message('Não foi possível carregar o serviço de acesso. Atualize a página e tente novamente.','error');
+  }
+} catch(error) {
+  console.error(error);
+  message('Erro ao iniciar o acesso: ' + error.message,'error');
+}
 
-  const {data,error} = await db.auth.signInWithPassword({email,password});
-  $('loginButton').disabled = false;
+/* LOGIN */
+$('loginForm').addEventListener('submit',async function(e) {
+  e.preventDefault();
+  e.stopPropagation();
 
-  if(error){
-    message('Não foi possível entrar: ' + error.message,'error');
+  if (!db) {
+    message('O serviço de acesso não carregou. Verifique sua conexão e atualize a página.','error');
     return;
   }
-  await startApp(data.user);
-}
 
-$('loginForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  await login($('loginEmail').value.trim(),$('loginPassword').value);
+  const email = $('loginEmail').value.trim();
+  const password = $('loginPassword').value;
+  const button = $('loginButton');
+
+  button.disabled = true;
+  message('Entrando...');
+
+  try {
+    const {data,error} = await db.auth.signInWithPassword({email,password});
+
+    if (error) {
+      message('Não foi possível entrar: ' + error.message,'error');
+      return;
+    }
+
+    await startApp(data.user);
+  } catch(error) {
+    console.error(error);
+    message('Erro durante o acesso: ' + (error.message || 'Tente novamente.'),'error');
+  } finally {
+    button.disabled = false;
+  }
 });
 
-async function startApp(user){
+async function startApp(user) {
   currentUser = user;
   message('Carregando nosso diário...');
   $('authPanel').classList.add('hidden');
@@ -276,39 +434,48 @@ async function startApp(user){
   $('accountInfo').classList.remove('hidden');
   $('accountInfo').textContent = user.email || '';
 
-  const {data:membership,error:membershipError} = await db
-    .from('couple_members')
-    .select('couple_id')
-    .eq('user_id',user.id)
-    .single();
+  try {
+    const {data:membership,error:membershipError} = await db
+      .from('couple_members')
+      .select('couple_id')
+      .eq('user_id',user.id)
+      .single();
 
-  if(membershipError || !membership){
+    if (membershipError || !membership) {
+      $('appShell').classList.add('hidden');
+      $('authPanel').classList.remove('hidden');
+      $('accountInfo').classList.add('hidden');
+      message('Não encontramos o vínculo deste usuário ao casal. Confira a associação no Supabase.','error');
+      return;
+    }
+
+    coupleId = membership.couple_id;
+    await loadRestaurants();
+  } catch(error) {
+    console.error(error);
     $('appShell').classList.add('hidden');
     $('authPanel').classList.remove('hidden');
     $('accountInfo').classList.add('hidden');
-    message('Não encontramos o vínculo deste usuário ao casal. Confira a associação no Supabase.','error');
-    return;
+    message('Não foi possível carregar o diário: ' + error.message,'error');
   }
-
-  coupleId = membership.couple_id;
-  await loadRestaurants();
 }
 
-async function loadRestaurants(){
+async function loadRestaurants() {
   const {data,error} = await db
     .from('restaurants')
     .select('*')
     .eq('couple_id',coupleId)
     .order('created_at',{ascending:false});
 
-  if(error){
+  if (error) {
     alert('Erro ao carregar os restaurantes: ' + error.message);
     return;
   }
 
   restaurants = await Promise.all((data || []).map(async row=>{
     let photoUrl = '';
-    if(row.photo_path){
+
+    if (row.photo_path) {
       const {data:photoData} = await db.storage
         .from(BUCKET)
         .createSignedUrl(row.photo_path,3600);
@@ -334,8 +501,9 @@ async function loadRestaurants(){
   render();
 }
 
-async function uploadPhoto(file,restaurantId){
-  const extension = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+async function uploadPhoto(file,restaurantId) {
+  const extension = (file.name.split('.').pop() || 'jpg')
+    .toLowerCase().replace(/[^a-z0-9]/g,'');
   const path = `${coupleId}/${restaurantId}/${crypto.randomUUID()}.${extension}`;
 
   const {error} = await db.storage.from(BUCKET).upload(path,file,{
@@ -344,34 +512,37 @@ async function uploadPhoto(file,restaurantId){
     contentType:file.type
   });
 
-  if(error) throw error;
+  if (error) throw error;
   return path;
 }
 
-async function deleteStoredPhoto(path){
-  if(!path) return;
+async function deleteStoredPhoto(path) {
+  if (!path) return;
   const {error} = await db.storage.from(BUCKET).remove([path]);
-  if(error) console.warn('Não foi possível remover a foto antiga:',error.message);
+  if (error) console.warn('Não foi possível remover a foto antiga:',error.message);
 }
 
-function showPage(page,button){
+/* NAVEGAÇÃO */
+function showPage(page,button) {
   ['home','history','favorites','register'].forEach(id=>{
     $(id).classList.toggle('hidden',id!==page);
   });
 
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 
-  if(button) button.classList.add('active');
-  else{
+  if (button) {
+    button.classList.add('active');
+  } else {
     const buttons = [...document.querySelectorAll('nav button')];
-    buttons[['home','history','favorites','register'].indexOf(page)].classList.add('active');
+    const index = ['home','history','favorites','register'].indexOf(page);
+    if (buttons[index]) buttons[index].classList.add('active');
   }
 
-  if(page==='register' && !$('editId').value) resetForm();
+  if (page==='register' && !$('editId').value) resetForm();
   render();
 }
 
-function updateStats(){
+function updateStats() {
   $('total').textContent = restaurants.length;
 
   const avg = restaurants.length
@@ -379,10 +550,13 @@ function updateStats(){
     : null;
 
   $('average').textContent = avg===null ? '—' : avg.toFixed(1);
-  $('cities').textContent = new Set(restaurants.map(r=>r.city.trim().toLowerCase())).size;
+  $('cities').textContent = new Set(
+    restaurants.map(r=>r.city.trim().toLowerCase())
+  ).size;
 }
 
-function card(r){
+/* CARTÕES DOS RESTAURANTES */
+function card(r) {
   const social = safeLink(r.social);
   const photo = r.photo
     ? `<img src="${escapeHTML(r.photo)}" alt="Foto de ${escapeHTML(r.name)}">`
@@ -417,7 +591,7 @@ function card(r){
   </article>`;
 }
 
-function render(){
+function render() {
   updateStats();
 
   const sorted = [...restaurants].sort((a,b)=>
@@ -437,8 +611,8 @@ function render(){
     (!category || r.category===category)
   );
 
-  if(sort==='best') filtered.sort((a,b)=>b.rating-a.rating);
-  if(sort==='old') filtered.reverse();
+  if (sort==='best') filtered.sort((a,b)=>b.rating-a.rating);
+  if (sort==='old') filtered.reverse();
 
   $('historyList').innerHTML = filtered.length
     ? filtered.map(card).join('')
@@ -451,17 +625,18 @@ function render(){
     : '<div class="empty">Seus favoritos aparecerão aqui. ♥️</div>';
 }
 
+/* FOTOS */
 $('photo').addEventListener('change',e=>{
   const file = e.target.files[0];
-  if(!file) return;
+  if (!file) return;
 
-  if(!file.type.startsWith('image/')){
+  if (!file.type.startsWith('image/')) {
     alert('Selecione uma imagem válida.');
     e.target.value='';
     return;
   }
 
-  if(file.size>5*1024*1024){
+  if (file.size>5*1024*1024) {
     alert('Escolha uma foto de até 5 MB.');
     e.target.value='';
     return;
@@ -479,7 +654,7 @@ $('photo').addEventListener('change',e=>{
   reader.readAsDataURL(file);
 });
 
-function clearPhoto(){
+function clearPhoto() {
   pendingPhotoFile = null;
   removeExistingPhoto = true;
   currentPhotoUrl = '';
@@ -490,7 +665,7 @@ function clearPhoto(){
   $('removePhoto').classList.add('hidden');
 }
 
-function resetForm(){
+function resetForm() {
   $('restaurantForm').reset();
   $('editId').value='';
   $('rating').value=8;
@@ -499,75 +674,4 @@ function resetForm(){
   currentPhotoPath='';
   currentPhotoUrl='';
   pendingPhotoFile=null;
-  removeExistingPhoto=false;
-  $('preview').src='';
-  $('preview').classList.add('hidden');
-  $('removePhoto').classList.add('hidden');
-  $('saveButton').disabled=false;
-}
-
-$('restaurantForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(busy) return;
-
-  busy=true;
-  $('saveButton').disabled=true;
-  $('saveButton').textContent='Salvando...';
-
-  try{
-    const id = $('editId').value || crypto.randomUUID();
-    const old = restaurants.find(r=>r.id===id);
-
-    let photoPath = old?.photo_path || '';
-
-    if(pendingPhotoFile){
-      const newPath = await uploadPhoto(pendingPhotoFile,id);
-      if(photoPath) await deleteStoredPhoto(photoPath);
-      photoPath = newPath;
-    }else if(removeExistingPhoto && photoPath){
-      await deleteStoredPhoto(photoPath);
-      photoPath='';
-    }
-
-    const record = {
-      couple_id:coupleId,
-      name:$('name').value.trim(),
-      city:$('city').value.trim(),
-      category:$('category').value,
-      visit_date:$('date').value || null,
-      rating:Number($('rating').value),
-      comment:$('comment').value.trim(),
-      social:$('social').value.trim(),
-      photo_path:photoPath,
-      favorite:old ? old.favorite : false
-    };
-
-    let result;
-
-    if(old){
-      result = await db.from('restaurants')
-        .update(record)
-        .eq('id',id)
-        .eq('couple_id',coupleId);
-    }else{
-      result = await db.from('restaurants')
-        .insert({...record,id});
-    }
-
-    if(result.error) throw result.error;
-
-    alert(old?'Experiência atualizada!':'Experiência registrada!');
-    resetForm();
-    await loadRestaurants();
-    showPage('history');
-  }catch(error){
-    alert('Não foi possível salvar: '+(error.message || 'Erro desconhecido'));
-  }finally{
-    busy=false;
-    $('saveButton').disabled=false;
-    $('saveButton').textContent='Salvar experiência';
-  }
-});
-
-function editRestaurant(id){
-  cons
+  removeExistingPh
